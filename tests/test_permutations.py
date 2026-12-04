@@ -1,5 +1,3 @@
-import pytest
-
 from cs.permutations import heaps, lexicographic
 
 

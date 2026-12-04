@@ -2,7 +2,7 @@
 import operator
 
 
-def bsearch(array, item, reverse=False):
+def bsearch(nums, target, reverse=False):
     """Binary search on sorted arrays
 
     reverse=False, ascending order
@@ -10,14 +10,17 @@ def bsearch(array, item, reverse=False):
     """
     cmp = operator.gt if reverse else operator.lt
 
-    L = 0
-    R = len(array) - 1
-    while L <= R:
-        m = L + (R - L) // 2
-        if array[m] == item:
-            return m
-        if cmp(array[m], item):
-            L = m + 1
+    left, right = 0, len(nums) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+
+        if nums[mid] == target:
+            return mid
+
+        if cmp(nums[mid], target):
+            left = mid + 1
         else:
-            R = m - 1
+            right = mid - 1
+
     return -1
